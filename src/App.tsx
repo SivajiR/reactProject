@@ -1,63 +1,26 @@
+import { Navigate, Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout/Layout";
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import ContactPage from "./pages/ContactPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import CitiPages from "./pages/CitiesPage";
 
-// function MyButton() {
-//   return <button>I'm a button</button>;
-// }
-// function MySecondButton() {
-//   return <button>Second Button</button>;
-// }
-
-// function AboutPage() {
-//   return (
-//     <>
-//       <h1>About</h1>
-//       <p>
-//         Hello there.
-//         <br />
-//         How do you do?
-//       </p>
-//     </>
-//   );
-// }
-
-// export default function MyApp() {
-//   return (
-//     <>
-//       <div>
-//         <h1>Welcome to my app</h1>
-//         <img className="avatar" />
-//         <MyButton />
-//       </div>
-//       <div>
-//         <h1>Another Welcome</h1>
-//         <MySecondButton />
-//       </div>
-//       <div>
-//         <AboutPage />
-//       </div>
-//     </>
-//   );
-// }
-
-const user = {
-name: 'Hedy Lamarr',
-  imageUrl: 'https://i.imgur.com/yXOvdOSs.jpg',
-  imageSize: 90,
-}
-
-export default function Profile() {
+export default function App() {
   return (
-    <>
-    <h1>{user.name}</h1>
-    <img
-      className="avatar"
-      src={user.imageUrl}
-      alt={'Photo of ' + user.name}
-      style={{
-        width: user.imageSize,
-        height: user.imageSize
-      }}
-      />
-    
-    </>
-  )
+    <Layout>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/cities" element={<CitiPages />} />
+
+        {/* Optional: Redirect old paths */}
+        <Route path="/home" element={<Navigate to="/" replace />} />
+
+        {/* 404 */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Layout>
+  );
 }
